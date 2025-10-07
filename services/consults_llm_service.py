@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""
+LLM service for processing consults from clinical notes.
+"""
+
+import json
+import logging
+from typing import Dict, List, Any, Union
+from langchain_google_vertexai import ChatVertexAI
+from langchain_core.output_parsers import JsonOutputParser
+from pydantic import ValidationError
+from config.llm_config import BASE_URL, API_KEY, MODEL_NAME, TEMPERATURE
+
+from prompts.consults_prompts import (
+    CONSULTS_LEAN_SYSTEM_MSG,
+    CONSULTS_LEAN_PROMPT_TEMPLATE
+)
+from schemas.consults_schema import ConsultsRow, ConsultsRows
+
+# Configure logging
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+
+class ConsultsLLMService:
+    """Service for extracting consults using LLM."""
+    
+    def __init__(self):
+        """Initialize the service with Vertex AI client."""
+        self.llm = ChatVertexAI(
+            model_name=MODEL_NAME,
+            location="us-central1",
+            temperature=TEMPERATURE
+        )
+        # Set up structured output parser
+        self.parser = JsonOutputParser(pydantic_object=ConsultsRows)
+    
+    def _extract_individual_sections(self, segmentation_json: Dict[str, Dict[str, Union[str, List[str]]]]) -> Dict[str, str]:
+        """Extract individual canonical sections from the nested segmentation format."""
+        sections = {}
+        # Exact canonical group names from CANONICAL_MAPPINGS
+        canonical_sections = [
+            "Consults",
+            "Assessment And Plan",
+            "Hospital Course",
+            "ED Course",
+            "Discharge Instructions",
+            "HPI"
+        ]
+
+        for section in canonical_sections:
+            sections[section] = json.dumps(segmentation_json.get(section, {}))
+
+        return sections
+
+    def process_consults(
+        self,
+        segmentation_json: Dict[str, Dict[str, Union[str, List[str]]]],
+        subject_id: str,
+        hadm_id: str,
+        note_id: str
+    ) -> List[Dict[str, Any]]:
+        """
+        Process consults from a clinical note.
+        
+        Args:
+            segmentation_json: Nested segmentation format from extractHeadings
+            subject_id: Patient ID
+            hadm_id: Hospital admission ID
+            note_id: Note ID
+            
+        Returns:
+            List of dictionaries containing consults data
+        """
+        try:
+   
+            # Extract individual sections
+            sections = self._extract_individual_sections(segmentation_json)
+            
+            # Check if there's any meaningful content to process
+    
+            
+            # Prepare the prompt
+            user_message = CONSULTS_LEAN_PROMPT_TEMPLATE.format(
+                CONSULTS_JSON=sections.get("Consults", "{}"),
+                ASSESSMENT_AND_PLAN_JSON=sections.get("Assessment And Plan", "{}"),
+                HOSPITAL_COURSE_JSON=sections.get("Hospital Course", "{}"),
+                ED_COURSE_JSON=sections.get("ED Course", "{}"),
+                DISCHARGE_INSTRUCTIONS_JSON=sections.get("Discharge Instructions", "{}"),
+                HPI_JSON=sections.get("HPI", "{}")
+            )
+            
+            # Create the chain with structured output
+            chain = self.llm | self.parser
+            
+            # Add format instructions to the system message
+            format_instructions = self.parser.get_format_instructions()
+            enhanced_system_msg = f"{CONSULTS_LEAN_SYSTEM_MSG}\n\n{format_instructions}"
+            
+            # Create messages
+            messages = [
+                ("system", enhanced_system_msg),
+                ("human", user_message)
+            ]
+            
+            # Call the LLM with structured output
+            logger.info(f"Processing consults for patient {subject_id}, admission {hadm_id}")
+            response_data = chain.invoke(messages)
+            
+            # Extract the list from the structured response
+            if isinstance(response_data, list):
+                consults_data = response_data
+            elif isinstance(response_data, dict) and "consults" in response_data:
+                consults_data = response_data["consults"]
+            else:
+                logger.error(f"Unexpected response format: {response_data}")
+                return []
+            
+            # Validate and convert to proper format
+            validated_consults = []
+            for consult_data in consults_data:
+                try:
+                    # Add metadata
+                    consult_data.update({
+                        "subject_id": subject_id,
+                        "hadm_id": hadm_id,
+                        "note_id": note_id
+                    })
+                    
+                    # Validate with Pydantic
+                    consult = ConsultsRow(**consult_data)
+                    validated_consults.append(consult.model_dump())
+                    
+                except ValidationError as e:
+                    logger.error(f"Validation error for consult: {e}")
+                    logger.error(f"Data: {consult_data}")
+                    continue
+            
+            logger.info(f"Successfully extracted {len(validated_consults)} consults")
+            return validated_consults
+            
+        except Exception as e:
+            logger.error(f"Error processing consults: {e}")
+            import traceback
+            traceback.print_exc()
+            return []
+
+
