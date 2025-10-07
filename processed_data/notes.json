@@ -1,0 +1,152 @@
+[
+  {
+    "subject_id": "10202247",
+    "hadm_id": "28736349",
+    "charttime": "2173-11-11 00:00:00",
+    "chief_complaint": "Abdominal pain"
+  },
+  {
+    "subject_id": "12784119",
+    "hadm_id": "27383409",
+    "charttime": "2196-11-13 00:00:00",
+    "chief_complaint": "cough; DOE"
+  },
+  {
+    "subject_id": "16314105",
+    "hadm_id": "27871553",
+    "charttime": "2141-05-10 00:00:00",
+    "chief_complaint": "left renal mass"
+  },
+  {
+    "subject_id": "16805731",
+    "hadm_id": "24081862",
+    "charttime": "2149-10-14 00:00:00",
+    "chief_complaint": "elective ileostomy takedown to complete his surgical treatment plan"
+  },
+  {
+    "subject_id": "14334225",
+    "hadm_id": "29709912",
+    "charttime": "2154-09-26 00:00:00",
+    "chief_complaint": "vomiting"
+  },
+  {
+    "subject_id": "19250667",
+    "hadm_id": "22253151",
+    "charttime": "2178-07-28 00:00:00",
+    "chief_complaint": "s/p fall"
+  },
+  {
+    "subject_id": "15427009",
+    "hadm_id": "27990130",
+    "charttime": "2175-08-14 00:00:00",
+    "chief_complaint": "fall off dirt bike"
+  },
+  {
+    "subject_id": "10074117",
+    "hadm_id": "28562731",
+    "charttime": "2118-06-14 00:00:00",
+    "chief_complaint": "SOB, DOE, b/l ___ edema"
+  },
+  {
+    "subject_id": "16149168",
+    "hadm_id": "22026844",
+    "charttime": "2119-05-13 00:00:00",
+    "chief_complaint": null
+  },
+  {
+    "subject_id": "18253112",
+    "hadm_id": "25409099",
+    "charttime": "2149-09-18 00:00:00",
+    "chief_complaint": "Weakness; hypotension"
+  },
+  {
+    "subject_id": "15592548",
+    "hadm_id": "21114054",
+    "charttime": "2179-07-27 00:00:00",
+    "chief_complaint": "cellulitis"
+  },
+  {
+    "subject_id": "19802210",
+    "hadm_id": "20846754",
+    "charttime": "2183-02-26 00:00:00",
+    "chief_complaint": "post-ERCP; leukocytosis"
+  },
+  {
+    "subject_id": "11160857",
+    "hadm_id": "26006992",
+    "charttime": "2123-11-30 00:00:00",
+    "chief_complaint": "Infiltrating ductal carcinoma, right breast"
+  },
+  {
+    "subject_id": "15695321",
+    "hadm_id": "23119103",
+    "charttime": "2151-08-24 00:00:00",
+    "chief_complaint": "s/p cardiac arrest"
+  },
+  {
+    "subject_id": "17551960",
+    "hadm_id": "21292204",
+    "charttime": "2112-12-06 00:00:00",
+    "chief_complaint": "s/p Bicycle crash"
+  },
+  {
+    "subject_id": "19189853",
+    "hadm_id": "29192857",
+    "charttime": "2133-06-07 00:00:00",
+    "chief_complaint": "I've been dealing with a lot of depression"
+  },
+  {
+    "subject_id": "12423317",
+    "hadm_id": "27960220",
+    "charttime": "2112-08-18 00:00:00",
+    "chief_complaint": "Right wrist osteomyelitis"
+  },
+  {
+    "subject_id": "17201369",
+    "hadm_id": "26612063",
+    "charttime": "2135-02-20 00:00:00",
+    "chief_complaint": "Confusion and falls"
+  },
+  {
+    "subject_id": "19408205",
+    "hadm_id": "26041547",
+    "charttime": "2160-12-30 00:00:00",
+    "chief_complaint": "Weakness; Diarrhea"
+  },
+  {
+    "subject_id": "12097404",
+    "hadm_id": "26048041",
+    "charttime": "2115-10-25 00:00:00",
+    "chief_complaint": "Vaginal prolapse; urinary incontinence"
+  },
+  {
+    "subject_id": "14260002",
+    "hadm_id": "24607331",
+    "charttime": "2166-07-14 00:00:00",
+    "chief_complaint": "I'm feeling suicidal"
+  },
+  {
+    "subject_id": "19131048",
+    "hadm_id": "20480844",
+    "charttime": "2143-07-08 00:00:00",
+    "chief_complaint": "Vomiting"
+  },
+  {
+    "subject_id": "12260640",
+    "hadm_id": "24616525",
+    "charttime": "2163-08-05 00:00:00",
+    "chief_complaint": "Bright red blood per rectum"
+  },
+  {
+    "subject_id": "10193295",
+    "hadm_id": "21361871",
+    "charttime": "2132-02-05 00:00:00",
+    "chief_complaint": "Epigastric Pain"
+  },
+  {
+    "subject_id": "18475503",
+    "hadm_id": "24265471",
+    "charttime": "2180-01-15 00:00:00",
+    "chief_complaint": null
+  }
+]

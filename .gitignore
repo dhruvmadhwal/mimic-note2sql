@@ -36,8 +36,6 @@ ENV/
 config/llm_config.py
 
 # Data files (important for MIMIC data)
-data/
-*.csv
 *.parquet
 *.h5
 
